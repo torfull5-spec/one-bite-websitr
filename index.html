@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ONE Bite — Topi</title>
+<meta name="description" content="ONE Bite — Fast food, pizza, burgers and more in Topi.">
+<style>
+:root{
+  --orange:#f44322; --orange2:#ff6a2a; --cream:#fff1df; --dark:#17120f;
+  --muted:#756a62; --white:#fff; --shadow:0 16px 40px rgba(40,18,8,.12);
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--dark);background:#fffaf4}
+a{text-decoration:none;color:inherit}.container{width:min(1120px,92%);margin:auto}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,250,244,.92);backdrop-filter:blur(12px);border-bottom:1px solid #f0dfd0}
+.navin{height:72px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:30px;font-weight:950;letter-spacing:-2px}.logo span{color:var(--orange)}
+.navlinks{display:flex;gap:24px;font-weight:800;font-size:14px}.navlinks a:hover{color:var(--orange)}
+.navbtn{background:var(--orange);color:#fff;padding:12px 18px;border-radius:999px;font-weight:900}
+.hero{padding:70px 0 45px;background:linear-gradient(135deg,#fff1df 0%,#fffaf4 58%,#ffd8b7 100%);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:45px;align-items:center}
+.badge{display:inline-block;background:#ffe0cb;color:#c53216;padding:8px 13px;border-radius:999px;font-size:13px;font-weight:900}
+h1{font-size:clamp(48px,8vw,92px);line-height:.86;margin:20px 0;letter-spacing:-5px}
+h1 span{color:var(--orange)}
+.hero p{font-size:19px;line-height:1.6;color:var(--muted);max-width:580px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:15px 22px;border-radius:14px;font-weight:950;border:2px solid var(--dark)}
+.btn.primary{background:var(--orange);color:#fff;border-color:var(--orange)}
+.btn.light{background:#fff}
+.hero-card{background:var(--orange);border-radius:34px;padding:18px;box-shadow:var(--shadow);transform:rotate(2deg)}
+.hero-card img{width:100%;display:block;border-radius:23px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0 10px}
+.quick div{background:#fff;border:1px solid #f0dfd0;border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(40,18,8,.06)}
+.quick b{display:block;font-size:18px}.quick small{color:var(--muted)}
+section{padding:78px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}
+.kicker{color:var(--orange);font-weight:950;text-transform:uppercase;letter-spacing:2px;font-size:13px}
+h2{font-size:42px;line-height:1;margin:8px 0;letter-spacing:-2px}
+.section-head p{color:var(--muted);max-width:520px;line-height:1.6}
+.tabs{display:flex;gap:10px;overflow:auto;padding-bottom:12px;margin-bottom:24px}
+.tabs button{white-space:nowrap;border:1px solid #ead7c8;background:#fff;border-radius:999px;padding:11px 16px;font-weight:850;cursor:pointer}
+.tabs button.active{background:var(--orange);border-color:var(--orange);color:#fff}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.item{background:#fff;border:1px solid #f0dfd0;border-radius:20px;padding:20px;box-shadow:0 7px 24px rgba(40,18,8,.05)}
+.item-top{display:flex;justify-content:space-between;gap:12px}.item h3{margin:0;font-size:18px}.price{color:var(--orange);font-weight:950;white-space:nowrap}
+.item p{color:var(--muted);font-size:13px;line-height:1.5;margin:9px 0 0}
+.deals{background:var(--dark);color:#fff}.deal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.deal{background:#261d18;border:1px solid #45372f;border-radius:22px;padding:24px;position:relative;overflow:hidden}
+.deal:after{content:"DEAL";position:absolute;right:-22px;top:18px;background:var(--orange);padding:7px 30px;transform:rotate(35deg);font-weight:950;font-size:11px}
+.deal h3{margin:0 0 8px;font-size:22px}.deal .dealprice{font-size:28px;font-weight:950;color:#ffd27d}.deal p{color:#d7c8bd;line-height:1.6}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:20px}.gallery img{width:100%;border-radius:24px;box-shadow:var(--shadow)}
+.contact{background:var(--orange);color:#fff}.contact-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:25px;align-items:center}
+.contact h2{font-size:54px}.contact p{font-size:18px;line-height:1.7;color:#ffe9df}
+.contact-card{background:#fff;color:var(--dark);border-radius:24px;padding:25px}.contact-card div{padding:14px 0;border-bottom:1px solid #eee}.contact-card div:last-child{border:0}
+footer{background:#120e0c;color:#d9cec7;padding:28px 0}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center}footer b{color:#fff}
+@media(max-width:800px){
+  .navlinks{display:none}.hero-grid,.contact-grid{grid-template-columns:1fr}.hero-card{max-width:620px;margin:auto}
+  .quick{grid-template-columns:1fr}.menu-grid{grid-template-columns:1fr 1fr}.deal-grid{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr}.contact h2{font-size:42px}.section-head{display:block}
+}
+@media(max-width:520px){.menu-grid{grid-template-columns:1fr}h1{letter-spacing:-3px}.hero{padding-top:45px}.navin{height:64px}.navbtn{padding:10px 14px}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="container navin">
+    <a class="logo" href="#">ONE <span>bite</span></a>
+    <div class="navlinks">
+      <a href="#menu">Menu</a><a href="#deals">Deals</a><a href="#gallery">Photos</a><a href="#contact">Contact</a>
+    </div>
+    <a class="navbtn" href="https://wa.me/923489331622?text=Hi%20ONE%20Bite%2C%20I%20want%20to%20place%20an%20order.">Order Now</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="badge">TOPI'S FAST FOOD SPOT</span>
+      <h1>ONE <span>bite.</span><br>Instant craving fix.</h1>
+      <p>Hot pizzas, loaded burgers, crispy chicken, wraps, pasta and more — made for serious cravings.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://wa.me/923489331622?text=Hi%20ONE%20Bite%2C%20I%20want%20to%20place%20an%20order.">Order on WhatsApp</a>
+        <a class="btn light" href="#menu">Explore Menu ↓</a>
+      </div>
+      <div class="quick">
+        <div><b>⭐ 4.5/5</b><small>32 Google reviews</small></div>
+        <div><b>📍 Topi</b><small>Near Civil Hospital</small></div>
+        <div><b>🕛 12 PM+</b><small>Opening from noon</small></div>
+      </div>
+    </div>
+    <div class="hero-card"><img src="menu-1.jpeg" alt="ONE Bite menu"></div>
+  </div>
+</header>
+
+<section id="menu">
+<div class="container">
+  <div class="section-head">
+    <div><div class="kicker">Hungry?</div><h2>Pick your bite.</h2></div>
+    <p>Everything from classic pizzas to loaded burgers and crispy sides. Prices are in PKR.</p>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="menu-grid" id="menuGrid"></div>
+</div>
+</section>
+
+<section id="deals" class="deals">
+<div class="container">
+  <div class="section-head">
+    <div><div class="kicker" style="color:#ff8a58">Best value</div><h2>ONE Bite Deals</h2></div>
+    <p style="color:#cbbdb4">More food. Better value. Grab a deal and feed the whole squad.</p>
+  </div>
+  <div class="deal-grid" id="dealGrid"></div>
+</div>
+</section>
+
+<section id="gallery">
+<div class="container">
+  <div class="section-head"><div><div class="kicker">From the menu</div><h2>See what’s cooking.</h2></div></div>
+  <div class="gallery"><img src="menu-1.jpeg" alt="ONE Bite menu page 1"><img src="menu-2.jpeg" alt="ONE Bite menu page 2"></div>
+</div>
+</section>
+
+<section id="contact" class="contact">
+<div class="container contact-grid">
+  <div><div class="kicker" style="color:#ffe0cf">Come hungry</div><h2>Let's make it a ONE Bite kind of day.</h2><p>Order by WhatsApp or call us. Find us on Main GIK Road, near Civil Hospital Topi.</p>
+    <div class="actions"><a class="btn light" href="https://wa.me/923489331622?text=Hi%20ONE%20Bite%2C%20I%20want%20to%20place%20an%20order.">WhatsApp Us</a><a class="btn" style="background:transparent;color:#fff;border-color:#fff" href="tel:+923489331622">Call 0348-9331622</a></div>
+  </div>
+  <div class="contact-card">
+    <div><b>📍 Address</b><br>Main GIK Road, Near Civil Hospital Topi</div>
+    <div><b>📞 Phone</b><br><a href="tel:+923489331622">0348-9331622</a></div>
+    <div><b>💬 WhatsApp</b><br><a href="https://wa.me/923489331622">Chat with ONE Bite</a></div>
+    <div><b>🕛 Hours</b><br>Opens from 12 PM</div>
+  </div>
+</div>
+</section>
+
+<footer><div class="container foot"><div><b>ONE Bite</b> — Topi</div><div>Made for hungry people 🍕</div></div></footer>
+
+<script>
+const menu = {
+"Pizza's":[
+["Cheese Lover","S 500 • M 1000 • L 1700 • XL 2200"],
+["Chicken Tikka","S 500 • M 1000 • L 1700 • XL 2200"],
+["Fajita","S 500 • M 1000 • L 1700 • XL 2200"],
+["Tandoori","S 500 • M 1000 • L 1700 • XL 2200"],
+["BBQ","S 500 • M 1000 • L 1700 • XL 2200"],
+["Vegetarian","S 500 • M 1000 • L 1700 • XL 2200"]
+],
+"Burger's":[
+["Zinger Burger","Rs. 400"],
+["Zinger Supreme Burger","Rs. 700"],
+["Reggy Burger","Rs. 300"],
+["Tower Burger","Rs. 600"],
+["Fillet Burger Single","Rs. 400"],
+["Fillet Burger Double","Rs. 700"],
+["Jalapeno Burger","Rs. 500"]
+],
+"Sandwich":[
+["Mexican Sandwich","Rs. 700"],
+["Pizza Stacker","Rs. 800"],
+["Calzone Chunks","Rs. 1000"]
+],
+"One Bite Special":[
+["Crown Crust","M 1200 • L 1900 • XL 2600"],
+["Cheese Crust","M 1200 • L 1900 • XL 2600"],
+["Stuffed Crust","M 1200 • L 1900 • XL 2600"],
+["Bihari Kabab","M 1200 • L 1900 • XL 2600"],
+["Spaam Cheesy","M 1200 • L 1900 • XL 2600"],
+["Supreme","M 1200 • L 1900 • XL 2600"],
+["Beef Pepperoni","M 1200 • L 1900 • XL 2600"]
+],
+"Starters":[
+["Bake Wings","Rs. 400"],
+["Fried Wings","Rs. 400"],
+["Nuggets","Rs. 600"],
+["Chicken Strips","Rs. 600"],
+["Chicken Piece","Rs. 600"]
+],
+"Wrap's":[["Fillet","Rs. 700"],["Behari","Rs. 650"],["Zinger","Rs. 700"]],
+"Pasta's":[["Crunchy","Rs. 750"],["Fettuccine Alfredo","Rs. 900"]],
+"Fries":[["Fries","Small 250 • Medium 350 • Large 500"],["Pizza Fries","Rs. 600"]]
+};
+const deals = [
+["4 Zinger + Small Fries","Rs. 1600","Buy 4 Zinger and get Small Fries FREE."],
+["5 Zinger + 1.5L Drink","Rs. 2000","Buy 5 Zinger and get a 1.5L drink FREE."],
+["3 Small Pizza + 1L Drink","Rs. 1500","Buy 3 Small Pizza and get a 1L drink FREE."],
+["2 Medium Pizza + 1L Drink","Rs. 2000","Buy 2 Medium Pizza and get a 1L drink FREE."],
+["2 Special Large Pizza + 1.5L Drink","Rs. 3400","Buy 2 Special Large Pizza and get a 1.5L drink FREE."],
+["2 Special Ex Large Pizza + Zinger","Rs. 5200","Buy 2 Special Ex Large Pizza and get 1 Zinger Burger FREE."]
+];
+const tabs=document.getElementById("tabs"), grid=document.getElementById("menuGrid");
+Object.keys(menu).forEach((cat,i)=>{
+  const b=document.createElement("button"); b.textContent=cat; b.className=i===0?"active":"";
+  b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("active"));b.classList.add("active");render(cat)};
+  tabs.appendChild(b);
+});
+function render(cat){
+  grid.innerHTML=menu[cat].map(x=>`<article class="item"><div class="item-top"><h3>${x[0]}</h3><span class="price">Order</span></div><p>${x[1]}</p></article>`).join("");
+}
+render(Object.keys(menu)[0]);
+document.getElementById("dealGrid").innerHTML=deals.map(d=>`<article class="deal"><h3>${d[0]}</h3><div class="dealprice">${d[1]}</div><p>${d[2]}</p><a class="btn primary" href="https://wa.me/923489331622?text=${encodeURIComponent("Hi ONE Bite, I want the "+d[0]+" deal for "+d[1]+".")}">Order Deal</a></article>`).join("");
+</script>
+</body>
+</html>
